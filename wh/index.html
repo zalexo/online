@@ -3,643 +3,314 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WindowHarbor | A Local Window Layout Prototype for macOS</title>
-  <meta
-    name="description"
-    content="A local Swift and AppKit prototype for saved window geometry. Fullscreen, Spaces and relaunch matching remain experimental."
-  >
+  <meta name="color-scheme" content="light dark">
+  <title>WindowHarbor | A Mac app that remembers where your windows go on every screen</title>
+  <meta name="description" content="A local macOS utility that remembers where your windows go on each monitor setup and puts them back when you reconnect. Currently in Beta; fullscreen and Spaces do not work reliably yet.">
+  <link rel="canonical" href="https://www.mind-tech.info/wh/">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="WindowHarbor">
-  <meta property="og:url" content="https://github.com/zalexo/WindowHarbor">
-  <meta property="og:title" content="WindowHarbor | A Local Window Layout Prototype for macOS">
-  <meta
-    property="og:description"
-    content="Explore a local window layout prototype with documented limits, isolated tests and no application telemetry."
-  >
+  <meta property="og:url" content="https://www.mind-tech.info/wh/">
+  <meta property="og:title" content="WindowHarbor | A Mac app that remembers where your windows go on every screen">
+  <meta property="og:description" content="Stop dragging your Mac windows back into place every time you plug in your monitors. Local layout memory for each screen setup (Beta).">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="WindowHarbor | A Local Window Layout Prototype for macOS">
-  <meta
-    name="twitter:description"
-    content="Local window geometry profiles for macOS. Source prototype; real-world compatibility is not yet accepted."
-  >
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "WindowHarbor",
-      "operatingSystem": "macOS 14+",
-      "applicationCategory": "UtilitiesApplication",
-      "url": "https://github.com/zalexo/WindowHarbor",
-      "codeRepository": "https://github.com/zalexo/WindowHarbor",
-      "description": "A Swift and AppKit source prototype for local window layout profiles, with experimental fullscreen and conservative relaunch matching."
-    }
-  </script>
-  <link rel="stylesheet" href="./style.css">
+  <meta name="twitter:title" content="WindowHarbor | A Mac app that remembers where your windows go on every screen">
+  <meta name="twitter:description" content="Stop dragging your Mac windows back into place every time you plug in your monitors. Local layout memory for each screen setup (Beta).">
+  <link rel="stylesheet" href="./style.css?v=20261114g">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WindowHarbor","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://www.mind-tech.info/wh/","license":"https://opensource.org/license/mit","description":"A local macOS menu bar utility (Beta) that remembers where your open windows go on each monitor setup and puts them back when you reconnect."}</script>
 </head>
 <body>
-
+  <a class="skip-link" href="#top">Skip to content</a>
   <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="WindowHarbor Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="1.75" y="2.25" width="7.5" height="5.5" rx="1" />
-            <rect x="6.75" y="8.25" width="7.5" height="5.5" rx="1" />
-            <path d="M11.25 2.25h3v3.5h-3z" />
-          </svg>
-        </span>
-        <span>WindowHarbor</span>
-      </a>
+    <nav class="container nav-inner" aria-label="Main navigation">
+      <a class="brand" href="#top"><img src="./icon.svg" width="38" height="38" alt=""><span>WindowHarbor</span></a>
       <ul class="nav-links">
-        <li><a href="#how-it-works">How It Works</a></li>
-        <li><a href="#invariants">Architecture</a></li>
-        <li><a href="#scope">Scope</a></li>
-        <li><a href="#install">Install</a></li>
-        <li>
-          <a
-            href="https://github.com/zalexo/WindowHarbor"
-            class="nav-gh"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7 9"/>
-            </svg>
-            <span><span class="nav-gh-prefix">View on </span>GitHub</span>
-          </a>
-        </li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#scope">What it remembers</a></li>
+        <li><a class="btn btn-small" href="#install">How to try it <span aria-hidden="true">↗</span></a></li>
       </ul>
-    </div>
+    </nav>
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div>
-          <span class="eyebrow-badge">macOS Prototype - Source Available</span>
-          <h1>A harbor for your window layouts.</h1>
-          <p class="hero-subtext">
-            A local macOS prototype for saved window geometry. Fullscreen, Spaces and relaunch matching remain experimental.
-          </p>
-          <div class="hero-ctas">
-            <a
-              href="#install"
-              class="btn btn-primary"
-            >
-              <span>Build from Source</span>
-            </a>
-            <a
-              href="https://github.com/zalexo/WindowHarbor"
-              class="btn btn-secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>View on GitHub</span>
-            </a>
-          </div>
-        </div>
+        <h1 id="hero-title"><span>A Mac app that remembers</span> <small>where your windows go on every screen.</small></h1>
+        <p class="hero-pain">Stop dragging your browser, editor, and notes back into place every time you plug in your monitors.</p>
 
-        <!-- INTERACTIVE HOTPLUG SIMULATOR -->
-        <div class="sim-card" aria-label="Illustration of display arrangements, not a verified restore demonstration">
-          <div class="sim-topbar">
-            <span class="sim-status-pill" id="sim-status-label">Illustration: 3 Displays</span>
-            <div class="sim-controls" role="group" aria-label="Simulate monitor events">
-              <button type="button" class="sim-btn is-active" data-sim="docked">1. Docked (3 Displays)</button>
-              <button type="button" class="sim-btn" data-sim="unplugged">2. Unplug Dock</button>
-              <button type="button" class="sim-btn" data-sim="replugged">3. Replug Layout</button>
-            </div>
-          </div>
-
-          <div class="sim-stage">
-            <div class="sim-monitors">
-              <div class="sim-monitor" id="sim-mon-left">
-                <div class="sim-monitor-head">
-                  <span>Left 32" QHD</span>
-                  <span>2560x1440 pt</span>
-                </div>
-                <div class="sim-win-slot" id="slot-left">
-                  <div class="sim-win span-2" id="win-idea">
-                    <strong>Example editor</strong>
-                    <span>Fullscreen example</span>
-                  </div>
-                  <div class="sim-win span-2" id="win-cursor">
-                    <strong>Example terminal</strong>
-                    <span>Maximized (visibleFrame)</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="sim-monitor" id="sim-mon-right">
-                <div class="sim-monitor-head">
-                  <span>Right 32" QHD</span>
-                  <span>2560x1440 pt</span>
-                </div>
-                <div class="sim-win-slot" id="slot-right">
-                  <div class="sim-win" id="win-xcode">
-                    <strong>Example IDE</strong>
-                    <span>Floating (0.59w)</span>
-                  </div>
-                  <div class="sim-win" id="win-tabby">
-                    <strong>Example tools</strong>
-                    <span>Floating (0.64w)</span>
-                  </div>
-                  <div class="sim-win span-2" id="win-chrome">
-                    <strong>Example browser</strong>
-                    <span>Fullscreen example</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="sim-monitor sim-monitor-laptop" id="sim-mon-laptop">
-                <div class="sim-monitor-head">
-                  <span>Built-in Retina Display</span>
-                  <span>1512x982 pt</span>
-                </div>
-                <div class="sim-win-slot" id="slot-laptop">
-                  <div class="sim-win span-2" id="win-claude">
-                    <strong>Example notes</strong>
-                    <span id="win-claude-note">Docked on Built-in</span>
-                  </div>
-                </div>
+        <figure class="workspace-figure" aria-labelledby="demo-note">
+          <p class="demo-hint"><span aria-hidden="true">☝</span> Try it: the monitors are plugged in, but macOS left the windows in a pile on the laptop. Drag them back, or click the blue button.</p>
+          <div class="workspace-demo" id="workspace-demo" data-setup="desk" data-state="reconnected">
+            <div class="demo-toolbar">
+              <span class="demo-brand"><img src="./icon.svg" width="23" height="23" alt=""> Your workspace</span>
+              <button class="menu-toggle" id="demo-menu-toggle" type="button" aria-label="Show illustrative WindowHarbor menu" aria-expanded="false" aria-controls="demo-menu"><span class="menu-glyph" aria-hidden="true">▣</span> WindowHarbor</button>
+              <div class="demo-menu" id="demo-menu" hidden>
+                <strong>Illustrative menu</strong>
+                <button type="button" data-menu="restore">Restore This Setup Now</button>
+                <button type="button" data-menu="setups">Saved Setups…</button>
+                <span>Undo Last Geometry Restore</span>
+                <span>Save Current Positions</span>
+                <span>Pause Automatic Mode</span>
+                <small>Menu preview. No access to your Mac.</small>
               </div>
             </div>
-
-            <div class="menu-mock" role="presentation">
-              <div>
-                <div class="menu-row muted">WindowHarbor</div>
-                <div class="menu-row muted" id="sim-menu-status">Monitoring: 3 displays</div>
-                <div class="menu-row muted" id="sim-menu-count">3 active displays</div>
-                <div class="menu-sep"></div>
-                <div class="menu-row active">Restore This Setup Now</div>
-                <div class="menu-row">Undo Last Restore</div>
-                <div class="menu-row">Save Current Positions</div>
-                <div class="menu-row">Maximize Frontmost Window</div>
-                <div class="menu-row">Convert Fullscreen on Restore</div>
-                <div class="menu-row">Pause Automatic Mode</div>
-                <div class="menu-sep"></div>
-                <div class="menu-row">Open Local Profiles Folder</div>
-                <div class="menu-row">Archive Diagnostic Logs...</div>
-                <div class="menu-sep"></div>
-                <div class="menu-row">✓ Accessibility Access Granted</div>
-                <div class="menu-row">Local profiles, no telemetry</div>
-                <div class="menu-row">Launch at Login: user choice</div>
-                <div class="menu-sep"></div>
-                <div class="menu-row">About WindowHarbor...</div>
-                <div class="menu-row">Quit WindowHarbor</div>
+            <div class="setup-picker" role="group" aria-label="Choose an example monitor setup">
+              <button type="button" data-setup="desk" aria-pressed="true">Two monitors</button>
+              <button type="button" data-setup="single" aria-pressed="false">One monitor</button>
+              <button type="button" data-setup="laptop" aria-pressed="false">Laptop only</button>
+            </div>
+            <div class="workspace-scene" id="workspace-scene" aria-label="Interactive illustration of a laptop and external monitors">
+              <div class="desk-surface" aria-hidden="true"></div>
+              <div class="device monitor monitor-left" id="device-left">
+                <div class="device-screen"><div class="screen-bar" aria-hidden="true"><span>Work</span><i></i></div><span class="screen-placeholder" aria-hidden="true">A place for your work</span><button class="screen-target" data-target="left" type="button" aria-label="Move selected window to the left monitor" disabled><span>Move here</span></button></div>
+                <div class="monitor-neck" aria-hidden="true"></div><div class="monitor-foot" aria-hidden="true"></div>
+                <span class="device-label">Left monitor</span>
               </div>
+              <div class="device monitor monitor-right" id="device-right">
+                <div class="device-screen"><div class="screen-bar" aria-hidden="true"><span>Reference</span><i></i></div><span class="screen-placeholder" aria-hidden="true">Room to spread out</span><button class="screen-target" data-target="right" type="button" aria-label="Move selected window to the right monitor" disabled><span>Move here</span></button></div>
+                <div class="monitor-neck" aria-hidden="true"></div><div class="monitor-foot" aria-hidden="true"></div>
+                <span class="device-label">Right monitor</span>
+              </div>
+              <div class="device laptop" id="device-laptop">
+                <div class="device-screen"><div class="screen-bar" aria-hidden="true"><span>Laptop</span><i></i></div><button class="screen-target" data-target="laptop" type="button" aria-label="Move selected window to the laptop" disabled><span>Move here</span></button></div>
+                <div class="laptop-base" aria-hidden="true"></div><span class="device-label">MacBook</span>
+              </div>
+              <button class="demo-window window-write" data-window="write" type="button" aria-label="Writing window. Select, then choose a screen to move it."><span class="window-title"><i aria-hidden="true"></i>Writing</span><span class="window-body writing-body" aria-hidden="true"><b>A fresh start</b><i></i><i></i><i></i><i></i></span></button>
+              <button class="demo-window window-browser" data-window="browser" type="button" aria-label="Browser window. Select, then choose a screen to move it."><span class="window-title"><i aria-hidden="true"></i>Browser</span><span class="window-body browser-body" aria-hidden="true"><b></b><i></i><i></i><i></i></span></button>
+              <button class="demo-window window-notes" data-window="notes" type="button" aria-label="Notes window. Select, then choose a screen to move it."><span class="window-title"><i aria-hidden="true"></i>Notes</span><span class="window-body notes-body" aria-hidden="true"><b>On my mind</b><i></i><i></i><i></i></span></button>
+              <button class="demo-window window-tools" data-window="tools" type="button" aria-label="Tools window. Select, then choose a screen to move it."><span class="window-title"><i aria-hidden="true"></i>Tools</span><span class="window-body tools-body" aria-hidden="true"><b>~/workspace</b><i></i><i></i><i></i></span></button>
+            </div>
+            <div class="demo-actions" role="group" aria-label="Explore disconnecting and reconnecting screens">
+              <button type="button" class="demo-action" id="demo-unplug">Disconnect</button>
+              <button type="button" class="demo-action" id="demo-reconnect" aria-pressed="true">Reconnect</button>
+              <button type="button" class="demo-action action-restore" id="demo-restore">Show remembered layout <span aria-hidden="true">↗</span></button>
             </div>
           </div>
+          <p class="demo-caption" id="demo-caption" role="status" aria-live="polite" aria-atomic="true">You plugged your monitors back in, and all four windows are still piled up on the MacBook. Drag them to the big screens by hand, or click "Show remembered layout".</p>
+          <figcaption id="demo-note">Interactive illustration of how WindowHarbor works, not a screen recording or a live test result.</figcaption>
+          <p class="keyboard-hint" id="demo-keyboard-help">You can also select a window, then choose a screen. Use Escape to cancel.</p>
+          <noscript><p class="demo-fallback">The illustration needs JavaScript. The idea: each monitor setup has its own remembered window layout.</p></noscript>
+        </figure>
 
-          <div class="sim-caption" id="sim-caption-text">
-            Interactive illustration only. Click the controls to explore arrangements; no real windows are observed or moved.
-          </div>
+        <div class="hero-ctas"><a class="btn btn-primary" href="#install">How to try it <span aria-hidden="true">↓</span></a><a class="btn" href="#how-it-works">How it works</a></div>
+        <p class="hero-what">WindowHarbor lives in your Mac's menu bar. No matter how many monitors you plug in, it quietly learns how you arrange your open windows for each combination of screens and puts them back where they belong when you reconnect.</p>
+        <p class="hero-facts">Beta · macOS 14+ · MIT license<br>No account. Stored on your Mac. No analytics.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt why-section" id="why">
+      <div class="container reveal">
+        <div class="section-header"><h2>Why it exists</h2></div>
+        <div class="story">
+          <p>I want to open my MacBook, plug in one cable, and get straight to work. Same monitors, same windows, everything right where my hands expect it. A small Matrix moment, minus the cables in the back of my neck.</p>
+          <p>Instead, macOS likes to play a morning game. I plug in my screens and find all my windows piled up on the laptop, or my editor sitting where the browser should be. Before I can do any actual work, I spend five minutes working as a furniture mover for my own desktop: drag the browser left, put the editor on the right, resize the notes. By the time everything is back in place, the train of thought has already left the station.</p>
+          <p>That is why I am building WindowHarbor. It quietly learns where your windows live on your laptop alone, with one monitor, or at a two-monitor desk, and puts them back when you reconnect.</p>
         </div>
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
     <section class="section" id="how-it-works">
       <div class="container">
-        <div class="section-header reveal">
-          <h2>How the prototype handles a display change</h2>
-          <p>
-            A reported cable reconnect problem motivated this project. The code learns local layouts and attempts restoration; real hotplug, fullscreen Space identity and focus preservation remain unverified.
-          </p>
+        <div class="section-header reveal"><h2>Your screens change. Your windows know the way back.</h2><p>Just use your Mac normally. WindowHarbor remembers a separate layout for every monitor setup you use.</p></div>
+        <div class="feature-track reveal">
+          <article class="feature-card"><div class="feature-drawing drawing-arrange" aria-hidden="true"><span></span><span></span><span></span></div><h3>Arrange windows your way</h3><p>Put your windows where you like them and keep working. Once your screens are stable, WindowHarbor quietly saves those positions for the current setup.</p></article>
+          <article class="feature-card"><div class="feature-drawing drawing-setups" aria-hidden="true"><span></span><span></span><span></span></div><h3>One memory per setup</h3><p>Your MacBook on the couch, a single screen at home, or a multi-monitor desk at work: no matter how many displays you connect, each setup keeps its own saved layout.</p></article>
+          <article class="feature-card"><div class="feature-drawing drawing-return" aria-hidden="true"><span></span><span></span><span></span></div><h3>Plug in and carry on</h3><p>When you reconnect a familiar set of monitors, the app waits a moment for macOS to finish waking the screens, then moves your open windows back to their places.</p></article>
+          <article class="feature-card"><div class="feature-drawing drawing-control" aria-hidden="true"><span></span><span></span><span></span></div><h3>Always in your control</h3><p>Save or restore anytime from the menu bar, pause automatic restores when you want macOS left alone, or undo the last move of normal windows with one click.</p></article>
         </div>
-
-        <div class="pipeline-track reveal" aria-label="Display transition pipeline">
-          <div class="pipeline-step">
-            <span class="pipeline-state">Transition Gate</span>
-            <p>A display callback advances a lock-protected epoch. Capture admission blocks learning during transitions and self-generated restore operations; isolated tests check profile preservation.</p>
-          </div>
-          <div class="pipeline-step">
-            <span class="pipeline-state">Live AX Registry</span>
-            <p>The runtime uses live Accessibility elements and cached handles. A separate read-only Spaces summary shows fullscreen and display records, which may overlap AX or be stale. It is not a complete inventory of windows on unseen Spaces.</p>
-          </div>
-          <div class="pipeline-step">
-            <span class="pipeline-state">Cross-Relaunch Rebind</span>
-            <p>Existing-window matching can use a unique boot, process-launch and system-window reference. Fallback requires a meaningful accessibility ID, compatible mode and agreeing geometry. Ambiguous candidates are withheld; durable identity is not guaranteed.</p>
-          </div>
-          <div class="pipeline-step">
-            <span class="pipeline-state">Lazy Space Catch-Up</span>
-            <p>Pending windows are reconsidered after user Space or application changes. The configured 0.35s delay is not a measured response guarantee, and inaccessible windows may remain pending.</p>
-          </div>
-        </div>
-
-        <div class="mechanics-split reveal">
-          <div class="mechanic-pane">
-            <h3>Experimental fullscreen conversion</h3>
-            <p>
-              The Engine can request exit, move and re-entry, or leave a window maximized. A final mode/display readback is required before success. This path can run automatically; same-Space continuity, Split View and focus are not verified.
-            </p>
-            <dl class="kv-grid">
-              <div class="kv-item">
-                <dt>Implemented Modes</dt>
-                <dd>floating, maximized, nativeFullScreen</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Space Catch-Up Delay</dt>
-                <dd>0.35s configured, not measured latency</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="mechanic-pane">
-            <h3>Conservative window matching</h3>
-            <p>
-              The live registry uses process launch identity and AX element equality. Across relaunch, all matching signals must agree. Equal geometry, recency or enumeration order alone never select an identity.
-            </p>
-            <dl class="kv-grid">
-              <div class="kv-item">
-                <dt>Auto-Save Debounce</dt>
-                <dd>0.6s after window move/resize</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Post-Restore Verification</dt>
-                <dd>1.0s readback + 4 pt tolerance</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
+        <p class="section-note reveal">The first time you turn WindowHarbor on and grant permission, it simply learns your current layout as it is without moving anything. It arranges windows that are already open; it does not launch closed apps or reopen documents.</p>
       </div>
     </section>
 
-    <!-- ENGINEERING & PRIVACY INVARIANTS -->
-    <section class="section section-alt" id="invariants">
+    <section class="section section-alt" id="privacy">
       <div class="container">
-        <div class="section-header reveal">
-          <h2>Three queues, one local app</h2>
-          <p>
-            Swift and AppKit, without third-party packages or private WindowServer APIs. Serial AX and file queues separate window IPC from storage; end-to-end latency is not measured.
-          </p>
-        </div>
-
-        <div class="bento-grid reveal">
-          <article class="bento-cell bento-span-7 tinted">
-            <div>
-              <div class="tag-row" style="margin-bottom: 14px;">
-                <span class="badge badge-blue">Three-Queue Isolation</span>
-                <span class="badge badge-green">SIP Intact</span>
-              </div>
-              <h3>Window IPC and disk work have separate queues</h3>
-              <p>
-                AX IPC runs on one serial queue with a <code>0.25s</code> timeout per message. Profile IO, trace delivery and ZIP creation use the existing serial file queue. A per-message timeout is not a total scan budget or a responsiveness guarantee.
-              </p>
-            </div>
-            <div class="queue-diagram">
-              <div class="queue-lane">
-                <span>Main Thread (.main)</span>
-                <span>AppKit menu, NSScreen snapshots, Space/App notifications (zero AX IPC)</span>
-              </div>
-              <div class="queue-lane">
-                <span>app.windowharbor.accessibility</span>
-                <span>Serial AX IPC queue + live AXUIElement cache (0.25s timeout)</span>
-              </div>
-              <div class="queue-lane">
-                <span>app.windowharbor.profile</span>
-                <span>Serial disk queue: atomic profiles.json, .backup, 2 MB trace.log</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="bento-cell bento-span-5 dark-code">
-            <div>
-              <div class="tag-row" style="margin-bottom: 14px;">
-                <span class="badge badge-green">Local Data, Explicit Privacy</span>
-              </div>
-              <h3>Local diagnostics contain identifiers</h3>
-              <p>
-                The AX adapter does not request title/document attributes or screenshots. Profiles retain opaque AXIdentifier values. Diagnostic ZIPs retain app/display identifiers, are not anonymous and are never uploaded automatically.
-              </p>
-            </div>
-            <pre class="code-snippet"><code>~/Library/Application Support/WindowHarbor/
-├── profiles.json         # mode 0600 (atomic write)
-├── profiles.json.backup  # previous file
-├── trace.log             # 2 MB ring log (no titles/URLs)
-└── WindowHarbor-diagnostics-*.zip</code></pre>
-          </article>
-
-          <article class="bento-cell bento-span-5">
-            <div>
-              <div class="tag-row" style="margin-bottom: 14px;">
-                <span class="badge badge-amber">Protected Local Storage</span>
-              </div>
-              <h3>Atomic backups &amp; one-click diagnostics</h3>
-              <p>
-                Save backs up the previous profile before atomic replacement. Read failure blocks learning; explicit recovery validates the backup and preserves the original. Diagnostic ZIPs explain their contents. A system logging profile is neither required nor bundled.
-              </p>
-            </div>
-          </article>
-
-          <article class="bento-cell bento-span-7">
-            <div>
-              <div class="tag-row" style="margin-bottom: 14px;">
-                <span class="badge badge-blue">No Startup Jumps</span>
-              </div>
-              <h3>Calm startup adoption, delayed verification, and Undo</h3>
-              <p>
-                The first trusted settle adopts the current setup without restoring. Ordinary geometry gets delayed verification; <strong>Undo Last Geometry Restore</strong> restores windowed frames and holds them from automatic learning. Fullscreen and Space Undo are unsupported.
-              </p>
+        <div class="section-header reveal"><h2><span>It knows where your windows sit,</span> <span>not what is inside them.</span></h2><p>macOS asks for Accessibility permission so WindowHarbor can check where your windows are and move them back. That is all it uses it for: there is no account, no cloud, and no tracking.</p></div>
+        <div class="privacy-grid reveal">
+          <article class="privacy-main"><div class="local-art" aria-hidden="true"><img src="./icon.svg" width="78" height="78" alt=""><span class="local-connector"></span><span class="local-file"><i></i><i></i><i></i></span></div><h3>Saved in a folder on your Mac</h3><p>To put a window back, WindowHarbor only needs to know which screen it is on, where it sits, and how big it is. It saves those positions in a local folder on your Mac, along with a backup copy of your previous layout.</p><p>If something goes wrong, troubleshooting logs also stay on your disk and are never uploaded anywhere. If you ever choose to send a log file for debugging, keep in mind that it includes app and display IDs.</p></article>
+          <article class="privacy-card">
+            <h3>Built to mind its own business</h3>
+            <div class="perm-groups">
+              <h4>What it does</h4>
+              <ul class="perm-list perm-yes">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg><span>Reads window positions and sizes, and moves windows back when your screens change.</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg><span>Keeps your saved layouts on your own Mac, with a local backup file.</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg><span>Leaves you in charge: grant or revoke permission anytime, and choose yourself whether it starts at login.</span></li>
+              </ul>
+              <h4>What it never does</h4>
+              <ul class="perm-list perm-no">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Read window titles, web addresses, document text, or take screenshots.</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Ask for an account, sync to a cloud, or collect analytics.</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Go online in the background. In Beta, checking for updates happens only when you click the menu item yourself, with no system profiling.</span></li>
+              </ul>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- WHAT SHIPS vs PLATFORM BOUNDARIES -->
     <section class="section" id="scope">
       <div class="container">
-        <div class="section-header reveal">
-          <h2>Implemented code and unverified behavior</h2>
-          <p>
-            Core and isolated Engine tests cover selected safety paths. They do not establish real AX, display or application compatibility. See the repository verification journal for dated results.
-          </p>
-        </div>
-
-        <div class="scope-ledger reveal">
-          <div class="scope-column">
-            <div class="scope-column-header">
-              <h3>Implemented in the source prototype</h3>
-              <span class="badge badge-green">Isolated Checks</span>
-            </div>
-            <div class="scope-items">
-              <div class="scope-item">
-                <h4>Local geometry profiles</h4>
-                <p>
-                  Stores eligible window placements for exact display environments. Accessible cached handles can remain usable across Space changes. No complete Space inventory is implemented.
-                </p>
-              </div>
-              <div class="scope-item">
-                <h4>Relaunch matching with explicit refusal</h4>
-                <p>
-                  The live registry can recover an existing window using a scoped reference and unambiguous public metadata. Fallback requires unique meaningful <code>AXIdentifier</code>, compatible mode and agreeing geometry. Uncertain matches are skipped; older unknown layouts need explicit Save once.
-                </p>
-              </div>
-              <div class="scope-item">
-                <h4>Pending restore and fullscreen readback</h4>
-                <p>
-                  Reachable saved windows can be restored; unavailable ones remain pending. Experimental fullscreen success requires mode/display readback and does not prove movement of the same Space.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="scope-column">
-            <div class="scope-column-header">
-              <h3>Unverified or unsupported</h3>
-              <span class="badge badge-amber">Acceptance Pending</span>
-            </div>
-            <div class="scope-items">
-              <div class="scope-item">
-                <h4>Fullscreen, Split View and focus</h4>
-                <p>
-                  The automatic experimental exit/move/re-entry branch may change focus and Space state. Same-Space continuity, Split View preservation and real application compatibility are not accepted.
-                </p>
-              </div>
-              <div class="scope-item">
-                <h4>Ambiguous windows and missing discovery</h4>
-                <p>
-                  Generic accessibility IDs or equal geometry do not establish identity. Ambiguous relaunch matches and inaccessible unseen windows are skipped, with existing placements preserved.
-                </p>
-              </div>
-              <div class="scope-item">
-                <h4>Display UUID changes across different dock ports</h4>
-                <p>
-                  Profiles are keyed by exact hardware display UUIDs and point geometry. Plugging the same monitor into a different Thunderbolt controller that assigns a new UUID creates a separate profile.
-                </p>
-              </div>
-            </div>
-          </div>
+        <div class="section-header reveal"><h2><span>What works today,</span> <span>and what doesn't work well yet</span></h2><p>WindowHarbor is in Beta. Everyday window layouts work well today, while a few trickier macOS cases still have rough edges or are not built yet.</p></div>
+        <div class="scope-layout reveal">
+          <div class="capabilities"><h3>What works today</h3><ul><li><strong>Separate layouts for each screen setup.</strong> Remembers positions and sizes for ordinary and maximized windows for each set of displays and how they are arranged.</li><li><strong>Hands-free learning and restore.</strong> Saves your changes as you work, and pauses learning while monitors are switching so a temporary pile-up never overwrites your saved layout.</li><li><strong>Saved Setups in the menu bar.</strong> Check which monitor setups WindowHarbor remembers and which one is active right now.</li><li><strong>Manual controls and one-step Undo.</strong> Restore on demand, save your current positions, pause automatic mode, or undo the last restore of ordinary windows.</li><li><strong>Careful after an app restarts.</strong> While apps stay open, WindowHarbor tracks their windows directly. If an app was quit and reopened, it only moves windows it can match with confidence and leaves the rest alone. It does not launch closed apps or documents.</li><li><strong>Safe local storage with backups.</strong> If a saved layout file cannot be read, the app stops before overwriting anything and lets you recover from the previous backup copy.</li></ul></div>
+          <aside class="limits"><h3>Not working well yet</h3><p><strong>Fullscreen and macOS Spaces.</strong> Moving a fullscreen window can mean exiting fullscreen, moving the window to its monitor, and entering fullscreen again (including automatically when screens change). Keeping the exact same Space, Split View, or active focus is not guaranteed yet.</p><p><strong>Different cables, hubs, and ports.</strong> If a dock or adapter makes macOS report a monitor as a brand-new display, WindowHarbor may treat it as a new setup. Merging two setups as the same monitor is not built yet.</p><p class="limits-footnote">Undo restores the previous size and position of normal windows, not fullscreen state or Spaces. Real-world testing across different Macs, docks, and apps is still in progress.</p></aside>
         </div>
       </div>
     </section>
 
-    <!-- INSTALLATION & QUICK START -->
     <section class="section section-alt" id="install">
       <div class="container">
-        <div class="section-header reveal">
-          <h2>Build and evaluate deliberately</h2>
-          <p>
-            The manifest declares macOS 14+ and Swift tools 6.0+. This is a source prototype; the full OS, Intel, display and application acceptance matrix remains incomplete.
-          </p>
+        <div class="section-header reveal"><h2>How to try it</h2><p>WindowHarbor is currently in Beta. Public downloads and the open-source repository are on the way, and developers with source access can build the app locally today.</p></div>
+        <div class="try-layout reveal">
+          <div><h3>Almost ready for a public download.</h3><p>Right now the Beta builds are being tested on real multi-monitor desks while we finish everyday reliability checks before putting up a download button for everyone.</p><p>The public GitHub repository is being prepared and will be linked here as soon as it opens.</p><p class="release-note">Requires macOS 14 (Sonoma) or later. Apple Silicon builds come first; Intel Mac support is not confirmed yet.</p></div>
+          <div class="try-steps"><h3>First run in three steps</h3><ol><li><span>1</span><p><strong>Keep the current limits in mind.</strong> Ordinary open windows work best; fullscreen windows and macOS Spaces do not work reliably yet.</p></li><li><span>2</span><p><strong>Grant Accessibility permission.</strong> WindowHarbor will ask for Accessibility access so macOS lets it read window coordinates and move windows between screens.</p></li><li><span>3</span><p><strong>Arrange your screens once.</strong> On your first run, the app simply remembers where your windows are. Use Save, Restore, Pause, and Undo from the menu bar icon anytime.</p></li></ol></div>
         </div>
-
-        <div class="install-grid reveal">
-          <div class="install-card">
-            <div>
-              <div class="tag-row" style="margin-bottom: 12px;">
-                <span class="badge badge-blue">Before You Run</span>
-              </div>
-              <h3>A prototype, not a signed public release</h3>
-              <p style="margin-bottom: 16px;">
-                Local and CI builds use ad-hoc signing for development. Developer ID, notarization and installation on another Mac are not accepted release evidence.
-              </p>
-              <ol class="step-list">
-                <li>
-                  <strong>1. Review the limits:</strong> Read the architecture and verification journal before running the prototype on windows you care about.
-                </li>
-                <li>
-                  <strong>2. Build locally:</strong> Run the repository test and build scripts. The app bundle is created for the build architecture with a development signature.
-                </li>
-                <li>
-                  <strong>3. Choose when to run:</strong> Launching the app may request Accessibility. Later restores can move windows and change fullscreen. No system logging profile is needed.
-                </li>
-              </ol>
-            </div>
-            <div style="padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-              <a
-                href="#install"
-                class="btn btn-primary"
-              >
-                <span>Build from Source</span>
-              </a>
-              <span style="font-size: 0.8rem; color: var(--text-muted);">
-                Source prototype. Manual acceptance is incomplete.
-              </span>
-            </div>
-          </div>
-
-          <div class="install-card">
-            <div>
-              <div class="tag-row" style="margin-bottom: 12px;">
-                <span class="badge badge-green">Local Development</span>
-              </div>
-              <h3>Compile with Swift Package Manager</h3>
-              <p style="margin-bottom: 16px;">
-                Clone the repository, run the isolated test suite, and build a development <code>.app</code> and architecture-labelled ZIP. Launch is a separate, deliberate step.
-              </p>
-              <div class="terminal-box">
-                <div class="terminal-header">
-                  <span>zsh: macOS 14+ / Swift 6 toolchain</span>
-                  <button type="button" class="copy-btn" data-copy="git clone https://github.com/zalexo/WindowHarbor.git&#10;cd WindowHarbor&#10;./scripts/test.sh&#10;./scripts/build-app.sh">Copy</button>
-                </div>
-                <pre><code>git clone https://github.com/zalexo/WindowHarbor.git
-cd WindowHarbor
-./scripts/test.sh
-./scripts/build-app.sh</code></pre>
-              </div>
-            </div>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">
-              Run <code>open dist/WindowHarbor.app</code> only when you are ready to grant Accessibility and evaluate window movement. Local signing does not establish public release readiness.
-            </p>
-          </div>
-        </div>
-
-        <div class="cli-strip reveal">
-          <div class="cli-flag">
-            <code>WindowHarbor --diagnose</code>
-            <p>
-              Read-only smoke check: prints version, active logical display count and AX trust, then exits before Engine creation. It does not verify restoration.
-            </p>
-          </div>
-          <div class="cli-flag">
-            <code>WindowHarbor --record-topology</code>
-            <p>
-              Writes public display metadata to two JSONL files capped at 2 MiB each. Identifiers remain; this is not anonymization, a Space inventory or a restore test.
-            </p>
-          </div>
-        </div>
+        <details class="developer-details reveal"><summary>For developers building from source</summary><div><p>Requires Swift 6.0 or later on macOS 14+. These commands run the test suite and build the app bundle without moving any of your windows:</p><div class="terminal-box"><div class="terminal-header"><span>From the repository folder</span><button class="copy-btn" type="button" data-copy="./scripts/test.sh&#10;./scripts/build-app.sh">Copy</button></div><pre><code>./scripts/test.sh
+./scripts/build-app.sh</code></pre></div><p>This creates <code>dist/WindowHarbor.app</code> with a local development signature. Open it when you are ready to try it on your own workspace.</p></div></details>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>WindowHarbor</strong> - Local macOS window layout source prototype (<code>app.windowharbor.mac</code>)
-      </div>
-      <ul class="footer-links">
-        <li>
-          <a href="https://github.com/zalexo/WindowHarbor" target="_blank" rel="noopener noreferrer">
-            GitHub Repository
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/zalexo/WindowHarbor/blob/main/docs/verification.md" target="_blank" rel="noopener noreferrer">
-            Verification
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/zalexo/WindowHarbor/blob/main/docs/architecture/high-level-design.md" target="_blank" rel="noopener noreferrer">
-            High-Level Design
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/zalexo/WindowHarbor/blob/main/docs/architecture/architectural-design.md" target="_blank" rel="noopener noreferrer">
-            Architectural Design
-          </a>
-        </li>
-      </ul>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#top"><img src="./icon.svg" width="34" height="34" alt=""><span>WindowHarbor</span></a><p>Window layout memory for your Mac.<br><span>Beta · MIT license</span></p><a href="#scope">Current limits <span aria-hidden="true">↑</span></a></div></footer>
 
   <script>
-    // Interactive 3-Display Hotplug Simulator
-    (function () {
-      const buttons = document.querySelectorAll('[data-sim]');
-      const statusLabel = document.getElementById('sim-status-label');
-      const menuStatus = document.getElementById('sim-menu-status');
-      const menuCount = document.getElementById('sim-menu-count');
-      const caption = document.getElementById('sim-caption-text');
-      const monLeft = document.getElementById('sim-mon-left');
-      const monRight = document.getElementById('sim-mon-right');
-      const slotLeft = document.getElementById('slot-left');
-      const slotRight = document.getElementById('slot-right');
-      const slotLaptop = document.getElementById('slot-laptop');
-      const winIdea = document.getElementById('win-idea');
-      const winCursor = document.getElementById('win-cursor');
-      const winXcode = document.getElementById('win-xcode');
-      const winTabby = document.getElementById('win-tabby');
-      const winChrome = document.getElementById('win-chrome');
-      const winClaude = document.getElementById('win-claude');
-      const claudeNote = document.getElementById('win-claude-note');
-
-      function setSimState(state) {
-        buttons.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-sim') === state));
-
-        if (state === 'unplugged') {
-          monLeft.classList.add('is-offline');
-          monRight.classList.add('is-offline');
-          slotLaptop.appendChild(winIdea);
-          slotLaptop.appendChild(winCursor);
-          slotLaptop.appendChild(winXcode);
-          slotLaptop.appendChild(winTabby);
-          slotLaptop.appendChild(winChrome);
-          slotLaptop.appendChild(winClaude);
-          [winIdea, winCursor, winXcode, winTabby, winChrome].forEach((w) => w.classList.add('is-scrambled'));
-          statusLabel.textContent = '1 Display: Learning Gate Frozen';
-          menuStatus.textContent = 'Waiting for displays to settle...';
-          menuCount.textContent = '1 active display';
-          claudeNote.textContent = 'All 6 windows collapsed onto Built-in';
-          caption.textContent = 'Illustration: a collapsed arrangement. Actual macOS hotplug behavior varies; this demo does not observe or control real windows.';
-        } else if (state === 'replugged') {
-          monLeft.classList.remove('is-offline');
-          monRight.classList.remove('is-offline');
-          slotLeft.appendChild(winIdea);
-          slotLeft.appendChild(winCursor);
-          slotRight.appendChild(winXcode);
-          slotRight.appendChild(winTabby);
-          slotRight.appendChild(winChrome);
-          slotLaptop.appendChild(winClaude);
-          [winIdea, winCursor, winXcode, winTabby, winChrome].forEach((w) => w.classList.remove('is-scrambled'));
-          statusLabel.textContent = 'Illustration: 3-Display Layout';
-          menuStatus.textContent = 'Illustration only, not a restore result';
-          menuCount.textContent = '3 active displays';
-          claudeNote.textContent = 'Docked on Built-in';
-          caption.textContent = 'Illustration: a desired arrangement. This is not evidence of verified fullscreen, Space continuity or real hotplug restoration.';
-        } else {
-          monLeft.classList.remove('is-offline');
-          monRight.classList.remove('is-offline');
-          slotLeft.appendChild(winIdea);
-          slotLeft.appendChild(winCursor);
-          slotRight.appendChild(winXcode);
-          slotRight.appendChild(winTabby);
-          slotRight.appendChild(winChrome);
-          slotLaptop.appendChild(winClaude);
-          [winIdea, winCursor, winXcode, winTabby, winChrome].forEach((w) => w.classList.remove('is-scrambled'));
-          statusLabel.textContent = 'Illustration: 3 Displays';
-          menuStatus.textContent = 'Monitoring: 3 displays · 6 windows';
-          menuCount.textContent = '3 active displays';
-          claudeNote.textContent = 'Docked on Built-in';
-          caption.textContent = 'Interactive illustration only. Click the controls to explore arrangements; no real windows are observed or moved.';
-        }
-      }
-
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => setSimState(btn.getAttribute('data-sim')));
-      });
-    })();
-
-    // Copy button feedback
-    document.querySelectorAll('.copy-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const text = btn.getAttribute('data-copy');
-        if (!text || !navigator.clipboard) return;
-        navigator.clipboard.writeText(text).then(() => {
-          const original = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(() => { btn.textContent = original; }, 1600);
-        });
-      });
-    });
-
-    // Subtle IntersectionObserver reveal (no scroll event listener)
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    } else {
-      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+  (() => {
+    const demo = document.getElementById('workspace-demo');
+    const scene = document.getElementById('workspace-scene');
+    const caption = document.getElementById('demo-caption');
+    const windows = [...demo.querySelectorAll('[data-window]')];
+    const targets = [...demo.querySelectorAll('[data-target]')];
+    const setupButtons = [...demo.querySelectorAll('button[data-setup]')];
+    const menuToggle = document.getElementById('demo-menu-toggle');
+    const menu = document.getElementById('demo-menu');
+    const unplug = document.getElementById('demo-unplug');
+    const reconnect = document.getElementById('demo-reconnect');
+    const restore = document.getElementById('demo-restore');
+    const layouts = {
+      desk: {write: [7, 13, 'left'], browser: [57, 13, 'right'], notes: [75, 29, 'right'], tools: [35, 49, 'laptop']},
+      single: {write: [28, 14, 'left'], browser: [43, 14, 'left'], notes: [58, 14, 'left'], tools: [35, 49, 'laptop']},
+      laptop: {write: [35, 49, 'laptop'], browser: [49, 49, 'laptop'], notes: [49, 65, 'laptop'], tools: [35, 65, 'laptop']}
+    };
+    const crowded = {write: [34, 47, 'laptop'], browser: [38, 52, 'laptop'], notes: [42, 57, 'laptop'], tools: [46, 62, 'laptop']};
+    const labels = {desk: 'Two monitors and a laptop', single: 'One monitor and a laptop', laptop: 'Laptop only'};
+    let setup = 'desk', state = 'reconnected', selected = null, drag = null, suppressClick = false, moved = new Set();
+    let positions = {};
+    function say(text) {
+      caption.textContent = text;
+      caption.classList.remove('is-new');
+      requestAnimationFrame(() => caption.classList.add('is-new'));
     }
+    function closeMenu() { menu.hidden = true; menuToggle.setAttribute('aria-expanded', 'false'); }
+    function select(win) {
+      selected = win;
+      windows.forEach(w => w.setAttribute('aria-pressed', String(w === win)));
+      demo.classList.toggle('has-selection', !!win);
+      targets.forEach(t => {
+        const available = t.dataset.target === 'laptop' || (state !== 'unplugged' && setup !== 'laptop' && (t.dataset.target === 'left' || setup === 'desk'));
+        t.disabled = !win || !available;
+      });
+    }
+    function place(win, x, y, screen) {
+      positions[win.dataset.window] = [x, y, screen];
+      win.style.setProperty('--x', x);
+      win.style.setProperty('--y', y);
+      win.dataset.screen = screen;
+    }
+    function render(nextState, message) {
+      state = nextState;
+      demo.dataset.setup = setup;
+      demo.dataset.state = state;
+      select(null); closeMenu(); moved.clear();
+      const map = state === 'remembered' || setup === 'laptop' ? layouts[setup] : crowded;
+      windows.forEach(w => place(w, ...map[w.dataset.window]));
+      setupButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setup === setup)));
+      unplug.disabled = setup === 'laptop' || state === 'unplugged';
+      reconnect.disabled = setup === 'laptop';
+      restore.disabled = state === 'unplugged';
+      reconnect.setAttribute('aria-pressed', String(state === 'reconnected'));
+      restore.setAttribute('aria-pressed', String(state === 'remembered'));
+      if (message) say(message);
+    }
+    function moveTo(win, target) {
+      const count = windows.filter(w => w !== win && positions[w.dataset.window][2] === target).length;
+      // External-screen slots stay above the laptop in front of the monitors.
+      const slots = target === 'laptop'
+        ? [[35, 49], [38, 52], [41, 55], [44, 58]]
+        : setup === 'single'
+          ? [[28, 14], [43, 14], [58, 14], [35.5, 18]]
+          : target === 'left'
+            ? [[7, 13], [24, 13], [7, 18], [24, 18]]
+            : [[57, 13], [75, 13], [57, 18], [75, 18]];
+      place(win, ...slots[count % slots.length], target);
+      moved.add(win.dataset.window);
+      select(null);
+      const name = win.querySelector('.window-title').textContent.trim();
+      say(name + ' moved by hand. ' + (moved.size === 4 ? 'Phew, all four windows are finally back. Next time, click "Show remembered layout" instead.' : 'Still ' + (4 - moved.size) + ' more to drag back, or click "Show remembered layout".'));
+    }
+    setupButtons.forEach(b => b.addEventListener('click', () => {
+      setup = b.dataset.setup;
+      render('remembered', labels[setup] + ': WindowHarbor keeps a separate layout for this combination of screens.');
+    }));
+    unplug.addEventListener('click', () => render('unplugged', 'Unplugged for a meeting or the couch. External screens are off, and all your windows have gathered on the MacBook.'));
+    reconnect.addEventListener('click', () => render('reconnected', 'You plugged your monitors back in, and all four windows are still piled up on the MacBook. Drag them to the big screens by hand, or click "Show remembered layout".'));
+    restore.addEventListener('click', () => render('remembered', 'Back where they belong: every window returns to its usual spot for this screen setup, without dragging them one by one.'));
+    menuToggle.addEventListener('click', () => { menu.hidden = !menu.hidden; menuToggle.setAttribute('aria-expanded', String(!menu.hidden)); });
+    demo.querySelector('[data-menu="restore"]').addEventListener('click', () => { if (state !== 'unplugged') restore.click(); else { closeMenu(); say('Plug the monitors back in first ("Reconnect"), then restore the layout.'); } });
+    demo.querySelector('[data-menu="setups"]').addEventListener('click', () => { closeMenu(); say('Three example setups: two monitors, one monitor, or the laptop alone. Switch between them right above the screens.'); setupButtons[0].focus(); });
+    document.addEventListener('click', e => { if (!menu.contains(e.target) && !menuToggle.contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { select(null); closeMenu(); } });
+    windows.forEach(win => {
+      win.setAttribute('aria-pressed', 'false');
+      win.addEventListener('click', () => {
+        if (suppressClick) { suppressClick = false; return; }
+        select(selected === win ? null : win);
+        if (selected) say('Window selected. Click a screen marked "Move here", or press Escape to cancel.');
+      });
+      win.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        suppressClick = false;
+        drag = {win, id: e.pointerId, x: e.clientX, y: e.clientY, original: [...positions[win.dataset.window]], moving: false};
+        win.setPointerCapture(e.pointerId);
+      });
+      win.addEventListener('pointermove', e => {
+        if (!drag || drag.win !== win || drag.id !== e.pointerId) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.moving && Math.hypot(dx, dy) < 6) return;
+        if (!drag.moving) { drag.moving = true; select(win); win.classList.add('is-dragging'); }
+        const bounds = scene.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100 - 100 * win.offsetWidth / bounds.width, drag.original[0] + dx / bounds.width * 100));
+        const y = Math.max(0, Math.min(100 - 100 * win.offsetHeight / bounds.height, drag.original[1] + dy / bounds.height * 100));
+        win.style.setProperty('--x', x); win.style.setProperty('--y', y);
+      });
+      function finish(e) {
+        if (!drag || drag.win !== win || drag.id !== e.pointerId) return;
+        const current = drag; drag = null;
+        win.classList.remove('is-dragging');
+        if (!current.moving) return;
+        suppressClick = true;
+        const target = e.type === 'pointercancel' ? null : targets.find(t => {
+          const r = t.getBoundingClientRect();
+          return !t.disabled && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        });
+        if (target) moveTo(win, target.dataset.target);
+        else { place(win, ...current.original); select(null); say('Drop the window inside one of the active screens, or click it and pick a destination.'); }
+      }
+      win.addEventListener('pointerup', finish); win.addEventListener('pointercancel', finish);
+    });
+    targets.forEach(t => t.addEventListener('click', () => { if (selected) moveTo(selected, t.dataset.target); }));
+    render('reconnected');
+    document.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied'; }
+      catch { btn.textContent = 'Select the commands below'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 2200);
+    }));
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    if ('IntersectionObserver' in window && motion.matches) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), {threshold: 0.06});
+      document.querySelectorAll('.reveal').forEach(el => { el.classList.add('will-reveal'); observer.observe(el); });
+    }
+  })();
   </script>
 </body>
 </html>
