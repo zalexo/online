@@ -4,312 +4,518 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>WindowHarbor | A Mac app that remembers where your windows go on every screen</title>
-  <meta name="description" content="A local macOS utility that remembers where your windows go on each monitor setup and puts them back when you reconnect. Currently in Beta; fullscreen and Spaces do not work reliably yet.">
+  <title>WindowHarbor | Losing your windows on Mac?</title>
+  <meta name="description" content="Work across different monitor setups on Mac? WindowHarbor is a local macOS menu bar utility (Beta) that remembers your window layout for every screen setup and restores open windows when you reconnect.">
   <link rel="canonical" href="https://www.mind-tech.info/wh/">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="WindowHarbor">
   <meta property="og:url" content="https://www.mind-tech.info/wh/">
-  <meta property="og:title" content="WindowHarbor | A Mac app that remembers where your windows go on every screen">
-  <meta property="og:description" content="Stop dragging your Mac windows back into place every time you plug in your monitors. Local layout memory for each screen setup (Beta).">
+  <meta property="og:title" content="WindowHarbor | Losing your windows on Mac?">
+  <meta property="og:description" content="Work across different monitor setups? Plug in the cable, and WindowHarbor puts every open window back where you left it. Local layout memory for macOS (Beta).">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="WindowHarbor | A Mac app that remembers where your windows go on every screen">
-  <meta name="twitter:description" content="Stop dragging your Mac windows back into place every time you plug in your monitors. Local layout memory for each screen setup (Beta).">
-  <link rel="stylesheet" href="./style.css?v=20261114g">
+  <meta name="twitter:title" content="WindowHarbor | Losing your windows on Mac?">
+  <meta name="twitter:description" content="Work across different monitor setups? Plug in the cable, and WindowHarbor puts every open window back where you left it. Local layout memory for macOS (Beta).">
+  <link rel="stylesheet" href="./style.css?v=20261209a">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WindowHarbor","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://www.mind-tech.info/wh/","license":"https://opensource.org/license/mit","description":"A local macOS menu bar utility (Beta) that remembers where your open windows go on each monitor setup and puts them back when you reconnect."}</script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
+
   <header class="site-header">
-    <nav class="container nav-inner" aria-label="Main navigation">
-      <a class="brand" href="#top"><img src="./icon.svg" width="38" height="38" alt=""><span>WindowHarbor</span></a>
-      <ul class="nav-links">
-        <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#privacy">Privacy</a></li>
-        <li><a href="#scope">What it remembers</a></li>
-        <li><a class="btn btn-small" href="#install">How to try it <span aria-hidden="true">↗</span></a></li>
-      </ul>
-    </nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="./icon.svg" width="28" height="28" alt="">
+        <span>WindowHarbor</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#scope">Beta scope</a></li>
+          <li><a class="nav-cta" href="#install">Try WindowHarbor</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <h1 id="hero-title"><span>A Mac app that remembers</span> <small>where your windows go on every screen.</small></h1>
-        <p class="hero-pain">Stop dragging your browser, editor, and notes back into place every time you plug in your monitors.</p>
+      <div class="container hero-inner">
+        <p class="hero-eyebrow">For Mac users with external monitors · Beta</p>
+        <h1 id="hero-title">Losing your windows on Mac?</h1>
+        <p class="hero-lead">Work across different monitor setups? Plug in the cable, and WindowHarbor puts every open window back where you left it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install">
+            <span>Try WindowHarbor</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-quiet" href="#how-it-works">See how it works</a>
+        </div>
+        <p class="hero-meta">macOS 14+ · MIT license · Stored locally on your Mac · No analytics</p>
+      </div>
 
-        <figure class="workspace-figure" aria-labelledby="demo-note">
-          <p class="demo-hint"><span aria-hidden="true">☝</span> Try it: the monitors are plugged in, but macOS left the windows in a pile on the laptop. Drag them back, or click the blue button.</p>
-          <div class="workspace-demo" id="workspace-demo" data-setup="desk" data-state="reconnected">
-            <div class="demo-toolbar">
-              <span class="demo-brand"><img src="./icon.svg" width="23" height="23" alt=""> Your workspace</span>
-              <button class="menu-toggle" id="demo-menu-toggle" type="button" aria-label="Show illustrative WindowHarbor menu" aria-expanded="false" aria-controls="demo-menu"><span class="menu-glyph" aria-hidden="true">▣</span> WindowHarbor</button>
-              <div class="demo-menu" id="demo-menu" hidden>
-                <strong>Illustrative menu</strong>
-                <button type="button" data-menu="restore">Restore This Setup Now</button>
-                <button type="button" data-menu="setups">Saved Setups…</button>
-                <span>Undo Last Geometry Restore</span>
-                <span>Save Current Positions</span>
-                <span>Pause Automatic Mode</span>
-                <small>Menu preview. No access to your Mac.</small>
-              </div>
+      <!-- Auto-playing 3-Act Cartoon Story -->
+      <div class="container stage-wrap">
+        <figure class="story-card" id="cartoon-story" data-act="1">
+          <div class="story-topbar">
+            <div class="act-tabs" role="tablist" aria-label="Animated story scenes">
+              <button type="button" class="act-tab" role="tab" data-act-btn="1" aria-selected="true">
+                <span class="act-dot">1</span>
+                <span>Without it</span>
+              </button>
+              <button type="button" class="act-tab" role="tab" data-act-btn="2" aria-selected="false">
+                <span class="act-dot">2</span>
+                <span>Add WindowHarbor</span>
+              </button>
+              <button type="button" class="act-tab" role="tab" data-act-btn="3" aria-selected="false">
+                <span class="act-dot">3</span>
+                <span>Plug in &amp; enjoy</span>
+              </button>
             </div>
-            <div class="setup-picker" role="group" aria-label="Choose an example monitor setup">
-              <button type="button" data-setup="desk" aria-pressed="true">Two monitors</button>
-              <button type="button" data-setup="single" aria-pressed="false">One monitor</button>
-              <button type="button" data-setup="laptop" aria-pressed="false">Laptop only</button>
-            </div>
-            <div class="workspace-scene" id="workspace-scene" aria-label="Interactive illustration of a laptop and external monitors">
-              <div class="desk-surface" aria-hidden="true"></div>
-              <div class="device monitor monitor-left" id="device-left">
-                <div class="device-screen"><div class="screen-bar" aria-hidden="true"><span>Work</span><i></i></div><span class="screen-placeholder" aria-hidden="true">A place for your work</span><button class="screen-target" data-target="left" type="button" aria-label="Move selected window to the left monitor" disabled><span>Move here</span></button></div>
-                <div class="monitor-neck" aria-hidden="true"></div><div class="monitor-foot" aria-hidden="true"></div>
-                <span class="device-label">Left monitor</span>
-              </div>
-              <div class="device monitor monitor-right" id="device-right">
-                <div class="device-screen"><div class="screen-bar" aria-hidden="true"><span>Reference</span><i></i></div><span class="screen-placeholder" aria-hidden="true">Room to spread out</span><button class="screen-target" data-target="right" type="button" aria-label="Move selected window to the right monitor" disabled><span>Move here</span></button></div>
-                <div class="monitor-neck" aria-hidden="true"></div><div class="monitor-foot" aria-hidden="true"></div>
-                <span class="device-label">Right monitor</span>
-              </div>
-              <div class="device laptop" id="device-laptop">
-                <div class="device-screen"><div class="screen-bar" aria-hidden="true"><span>Laptop</span><i></i></div><button class="screen-target" data-target="laptop" type="button" aria-label="Move selected window to the laptop" disabled><span>Move here</span></button></div>
-                <div class="laptop-base" aria-hidden="true"></div><span class="device-label">MacBook</span>
-              </div>
-              <button class="demo-window window-write" data-window="write" type="button" aria-label="Writing window. Select, then choose a screen to move it."><span class="window-title"><i aria-hidden="true"></i>Writing</span><span class="window-body writing-body" aria-hidden="true"><b>A fresh start</b><i></i><i></i><i></i><i></i></span></button>
-              <button class="demo-window window-browser" data-window="browser" type="button" aria-label="Browser window. Select, then choose a screen to move it."><span class="window-title"><i aria-hidden="true"></i>Browser</span><span class="window-body browser-body" aria-hidden="true"><b></b><i></i><i></i><i></i></span></button>
-              <button class="demo-window window-notes" data-window="notes" type="button" aria-label="Notes window. Select, then choose a screen to move it."><span class="window-title"><i aria-hidden="true"></i>Notes</span><span class="window-body notes-body" aria-hidden="true"><b>On my mind</b><i></i><i></i><i></i></span></button>
-              <button class="demo-window window-tools" data-window="tools" type="button" aria-label="Tools window. Select, then choose a screen to move it."><span class="window-title"><i aria-hidden="true"></i>Tools</span><span class="window-body tools-body" aria-hidden="true"><b>~/workspace</b><i></i><i></i><i></i></span></button>
-            </div>
-            <div class="demo-actions" role="group" aria-label="Explore disconnecting and reconnecting screens">
-              <button type="button" class="demo-action" id="demo-unplug">Disconnect</button>
-              <button type="button" class="demo-action" id="demo-reconnect" aria-pressed="true">Reconnect</button>
-              <button type="button" class="demo-action action-restore" id="demo-restore">Show remembered layout <span aria-hidden="true">↗</span></button>
-            </div>
+            <button type="button" class="play-toggle" id="story-toggle" aria-label="Pause animation" aria-pressed="false">
+              <span class="play-icon" id="play-icon" aria-hidden="true">❚❚</span>
+              <span class="play-label" id="play-label">Pause</span>
+            </button>
           </div>
-          <p class="demo-caption" id="demo-caption" role="status" aria-live="polite" aria-atomic="true">You plugged your monitors back in, and all four windows are still piled up on the MacBook. Drag them to the big screens by hand, or click "Show remembered layout".</p>
-          <figcaption id="demo-note">Interactive illustration of how WindowHarbor works, not a screen recording or a live test result.</figcaption>
-          <p class="keyboard-hint" id="demo-keyboard-help">You can also select a window, then choose a screen. Use Escape to cancel.</p>
-          <noscript><p class="demo-fallback">The illustration needs JavaScript. The idea: each monitor setup has its own remembered window layout.</p></noscript>
-        </figure>
 
-        <div class="hero-ctas"><a class="btn btn-primary" href="#install">How to try it <span aria-hidden="true">↓</span></a><a class="btn" href="#how-it-works">How it works</a></div>
-        <p class="hero-what">WindowHarbor lives in your Mac's menu bar. No matter how many monitors you plug in, it quietly learns how you arrange your open windows for each combination of screens and puts them back where they belong when you reconnect.</p>
-        <p class="hero-facts">Beta · macOS 14+ · MIT license<br>No account. Stored on your Mac. No analytics.</p>
-      </div>
-    </section>
+          <div class="cartoon-stage" aria-label="Playful cartoon animation showing macOS piling windows on a laptop, then WindowHarbor restoring them to external monitors">
+            <!-- Sunlit desk surface -->
+            <div class="c-desk" aria-hidden="true"></div>
 
-    <section class="section section-alt why-section" id="why">
-      <div class="container reveal">
-        <div class="section-header"><h2>Why it exists</h2></div>
-        <div class="story">
-          <p>I want to open my MacBook, plug in one cable, and get straight to work. Same monitors, same windows, everything right where my hands expect it. A small Matrix moment, minus the cables in the back of my neck.</p>
-          <p>Instead, macOS likes to play a morning game. I plug in my screens and find all my windows piled up on the laptop, or my editor sitting where the browser should be. Before I can do any actual work, I spend five minutes working as a furniture mover for my own desktop: drag the browser left, put the editor on the right, resize the notes. By the time everything is back in place, the train of thought has already left the station.</p>
-          <p>That is why I am building WindowHarbor. It quietly learns where your windows live on your laptop alone, with one monitor, or at a two-monitor desk, and puts them back when you reconnect.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="how-it-works">
-      <div class="container">
-        <div class="section-header reveal"><h2>Your screens change. Your windows know the way back.</h2><p>Just use your Mac normally. WindowHarbor remembers a separate layout for every monitor setup you use.</p></div>
-        <div class="feature-track reveal">
-          <article class="feature-card"><div class="feature-drawing drawing-arrange" aria-hidden="true"><span></span><span></span><span></span></div><h3>Arrange windows your way</h3><p>Put your windows where you like them and keep working. Once your screens are stable, WindowHarbor quietly saves those positions for the current setup.</p></article>
-          <article class="feature-card"><div class="feature-drawing drawing-setups" aria-hidden="true"><span></span><span></span><span></span></div><h3>One memory per setup</h3><p>Your MacBook on the couch, a single screen at home, or a multi-monitor desk at work: no matter how many displays you connect, each setup keeps its own saved layout.</p></article>
-          <article class="feature-card"><div class="feature-drawing drawing-return" aria-hidden="true"><span></span><span></span><span></span></div><h3>Plug in and carry on</h3><p>When you reconnect a familiar set of monitors, the app waits a moment for macOS to finish waking the screens, then moves your open windows back to their places.</p></article>
-          <article class="feature-card"><div class="feature-drawing drawing-control" aria-hidden="true"><span></span><span></span><span></span></div><h3>Always in your control</h3><p>Save or restore anytime from the menu bar, pause automatic restores when you want macOS left alone, or undo the last move of normal windows with one click.</p></article>
-        </div>
-        <p class="section-note reveal">The first time you turn WindowHarbor on and grant permission, it simply learns your current layout as it is without moving anything. It arranges windows that are already open; it does not launch closed apps or reopen documents.</p>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="privacy">
-      <div class="container">
-        <div class="section-header reveal"><h2><span>It knows where your windows sit,</span> <span>not what is inside them.</span></h2><p>macOS asks for Accessibility permission so WindowHarbor can check where your windows are and move them back. That is all it uses it for: there is no account, no cloud, and no tracking.</p></div>
-        <div class="privacy-grid reveal">
-          <article class="privacy-main"><div class="local-art" aria-hidden="true"><img src="./icon.svg" width="78" height="78" alt=""><span class="local-connector"></span><span class="local-file"><i></i><i></i><i></i></span></div><h3>Saved in a folder on your Mac</h3><p>To put a window back, WindowHarbor only needs to know which screen it is on, where it sits, and how big it is. It saves those positions in a local folder on your Mac, along with a backup copy of your previous layout.</p><p>If something goes wrong, troubleshooting logs also stay on your disk and are never uploaded anywhere. If you ever choose to send a log file for debugging, keep in mind that it includes app and display IDs.</p></article>
-          <article class="privacy-card">
-            <h3>Built to mind its own business</h3>
-            <div class="perm-groups">
-              <h4>What it does</h4>
-              <ul class="perm-list perm-yes">
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg><span>Reads window positions and sizes, and moves windows back when your screens change.</span></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg><span>Keeps your saved layouts on your own Mac, with a local backup file.</span></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg><span>Leaves you in charge: grant or revoke permission anytime, and choose yourself whether it starts at login.</span></li>
-              </ul>
-              <h4>What it never does</h4>
-              <ul class="perm-list perm-no">
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Read window titles, web addresses, document text, or take screenshots.</span></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Ask for an account, sync to a cloud, or collect analytics.</span></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Go online in the background. In Beta, checking for updates happens only when you click the menu item yourself, with no system profiling.</span></li>
-              </ul>
+            <!-- USB-C cable plugging into MacBook -->
+            <div class="c-cable" aria-hidden="true">
+              <div class="c-cord"></div>
+              <div class="c-plug"></div>
+              <div class="c-spark">✦</div>
             </div>
+
+            <!-- Left Monitor -->
+            <div class="c-monitor c-mon-left" aria-hidden="true">
+              <div class="c-bezel">
+                <div class="c-screen c-screen-left">
+                  <div class="c-menubar">
+                    <span></span>
+                    <div class="c-wh-tray">
+                      <img src="./icon.svg" alt="">
+                    </div>
+                  </div>
+                  <div class="c-empty-tag">Empty...</div>
+                  <div class="c-ghost c-ghost-editor"><span>Editor</span></div>
+                </div>
+              </div>
+              <div class="c-neck"></div>
+              <div class="c-foot"></div>
+            </div>
+
+            <!-- Right Monitor -->
+            <div class="c-monitor c-mon-right" aria-hidden="true">
+              <div class="c-bezel">
+                <div class="c-screen c-screen-right">
+                  <div class="c-menubar"><span></span><span></span></div>
+                  <div class="c-empty-tag">Empty...</div>
+                  <div class="c-ghost c-ghost-browser"><span>Browser</span></div>
+                  <div class="c-ghost c-ghost-notes"><span>Notes</span></div>
+                </div>
+              </div>
+              <div class="c-neck"></div>
+              <div class="c-foot"></div>
+            </div>
+
+            <!-- MacBook in front -->
+            <div class="c-laptop" aria-hidden="true">
+              <div class="c-lid">
+                <div class="c-screen c-screen-laptop">
+                  <div class="c-notch"></div>
+                  <div class="c-ghost c-ghost-term"><span>Terminal</span></div>
+                </div>
+              </div>
+              <div class="c-base"></div>
+            </div>
+
+            <!-- Four expressive cartoon app windows -->
+            <div class="c-win cw-editor" aria-hidden="true">
+              <div class="cw-top cw-blue"><i></i><i></i><i></i><span>Editor</span></div>
+              <div class="cw-body">
+                <div class="cw-code"><b></b><s></s><s></s></div>
+              </div>
+            </div>
+
+            <div class="c-win cw-browser" aria-hidden="true">
+              <div class="cw-top cw-coral"><i></i><i></i><i></i><span>Browser</span></div>
+              <div class="cw-body">
+                <div class="cw-web"><b></b><div><s></s><s></s></div></div>
+              </div>
+            </div>
+
+            <div class="c-win cw-notes" aria-hidden="true">
+              <div class="cw-top cw-yellow"><i></i><i></i><i></i><span>Notes</span></div>
+              <div class="cw-body">
+                <div class="cw-note"><b></b><s></s><s></s></div>
+              </div>
+            </div>
+
+            <div class="c-win cw-term" aria-hidden="true">
+              <div class="cw-top cw-dark"><i></i><i></i><i></i><span>Terminal</span></div>
+              <div class="cw-body cw-term-body">
+                <code>&gt;_ ready</code>
+              </div>
+            </div>
+
+            <!-- Cartoon Act 1: big furious cartoon face + comic speech bubble -->
+            <div class="c-fury" id="c-fury" hidden aria-hidden="true">
+              <div class="c-bubble-ugh">Again?!</div>
+              <svg class="c-grumpy" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="fury-face" cx="50%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ffdc6b"/>
+                    <stop offset="55%" stop-color="#ff9950"/>
+                    <stop offset="100%" stop-color="#ef5b3c"/>
+                  </radialGradient>
+                </defs>
+                <path d="M18 52 C10 49, 8 40, 15 37 C17 32, 24 32, 26 37" fill="#ffffff" stroke="#1d2638" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M102 52 C110 49, 112 40, 105 37 C103 32, 96 32, 94 37" fill="#ffffff" stroke="#1d2638" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="60" cy="64" r="41" fill="url(#fury-face)" stroke="#1d2638" stroke-width="4.2"/>
+                <path d="M81 36 Q84 41 89 41 M94 33 Q91 38 95 42 M85 47 Q89 44 93 47 M79 44 Q83 41 81 37" stroke="#991b1b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="44" cy="61" rx="8.5" ry="9.5" fill="#ffffff" stroke="#1d2638" stroke-width="3.2"/>
+                <ellipse cx="76" cy="61" rx="8.5" ry="9.5" fill="#ffffff" stroke="#1d2638" stroke-width="3.2"/>
+                <circle cx="46" cy="62" r="3.4" fill="#1d2638"/>
+                <circle cx="74" cy="62" r="3.4" fill="#1d2638"/>
+                <path d="M31 46 L54 57" stroke="#1d2638" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M89 46 L66 57" stroke="#1d2638" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M40 86 C45 73, 75 73, 80 86 C72 89, 48 89, 40 86 Z" fill="#ffffff" stroke="#1d2638" stroke-width="3.4" stroke-linejoin="round"/>
+                <path d="M52 77 L52 87 M60 76 L60 88 M68 77 L68 87 M44 82 L76 82" stroke="#1d2638" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Cartoon Act 2 install badge -->
+            <div class="c-toast c-toast-install" aria-hidden="true">
+              <img src="./icon.svg" width="20" height="20" alt="">
+              <span>WindowHarbor installed · Layout remembered</span>
+            </div>
+
+            <!-- Cartoon Act 3: big blissful smiling cartoon face + speech bubble -->
+            <div class="c-bliss" id="c-bliss" hidden aria-hidden="true">
+              <div class="c-bubble-bliss">Ahhh...</div>
+              <svg class="c-happy" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="bliss-face" cx="50%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#fff1a8"/>
+                    <stop offset="58%" stop-color="#ffd454"/>
+                    <stop offset="100%" stop-color="#f7b22c"/>
+                  </radialGradient>
+                </defs>
+                <path d="M16 34 L18.5 28 L21 34 L27 36.5 L21 39 L18.5 45 L16 39 L10 36.5 Z" fill="#f59e0b"/>
+                <path d="M101 28 L102.8 23.5 L104.6 28 L109 29.8 L104.6 31.6 L102.8 36 L101 31.6 L96.5 29.8 Z" fill="#2970e3"/>
+                <circle cx="60" cy="64" r="41" fill="url(#bliss-face)" stroke="#1d2638" stroke-width="4.2"/>
+                <ellipse cx="36" cy="71" rx="8" ry="4.8" fill="#f47458" opacity="0.52"/>
+                <ellipse cx="84" cy="71" rx="8" ry="4.8" fill="#f47458" opacity="0.52"/>
+                <path d="M34 45 C39 40, 47 40, 51 44" stroke="#1d2638" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M69 44 C73 40, 81 40, 86 45" stroke="#1d2638" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M35 61 C39 52, 49 52, 53 61" stroke="#1d2638" stroke-width="4.4" stroke-linecap="round"/>
+                <path d="M67 61 C71 52, 81 52, 85 61" stroke="#1d2638" stroke-width="4.4" stroke-linecap="round"/>
+                <path d="M40 75 C46 90, 74 90, 80 75" stroke="#1d2638" stroke-width="4.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Cartoon Act 3 success badge + sparkles -->
+            <div class="c-toast c-toast-done" aria-hidden="true">
+              <span class="c-check">✓</span>
+              <span>Plugged in. All 4 windows back in place.</span>
+            </div>
+            <div class="c-star s1" aria-hidden="true">✦</div>
+            <div class="c-star s2" aria-hidden="true">✦</div>
+            <div class="c-star s3" aria-hidden="true">✦</div>
+          </div>
+
+          <div class="story-progress" aria-hidden="true">
+            <div class="story-progress-bar" id="story-progress-bar"></div>
+          </div>
+
+          <figcaption class="stage-caption" id="story-caption">
+            <span class="cap-item" data-cap="1"><strong>1. Without WindowHarbor:</strong> Plug in your MacBook, both monitors wake up empty, and all four windows stay crammed on the laptop. Interactive cartoon preview.</span>
+            <span class="cap-item" data-cap="2"><strong>2. Add WindowHarbor:</strong> It sits quietly in your menu bar and remembers where each open window belongs for this display setup.</span>
+            <span class="cap-item" data-cap="3"><strong>3. Plug in &amp; enjoy:</strong> Next time you connect your monitors, your open windows glide straight back into place.</span>
+          </figcaption>
+          <p class="sr-only" id="story-live" role="status" aria-live="polite" aria-atomic="true"></p>
+          <noscript><p class="noscript-note">The cartoon preview uses JavaScript. The idea: each monitor setup keeps its own remembered window layout.</p></noscript>
+        </figure>
+      </div>
+
+      <!-- Relatable human hook quote right under the visual -->
+      <div class="container quote-wrap">
+        <blockquote class="relatable-quote">
+          <p>"I had two monitors, and every morning went the same way: plug in the MacBook, find all my windows piled on the laptop, spend time dragging them back. Once WindowHarbor remembered my desk, I plugged in and just started working."</p>
+          <footer>The everyday macOS frustration WindowHarbor was built to end.</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">How it works</p>
+          <h2>Your screens change. Your layout does not.</h2>
+          <p class="section-sub">Use your Mac normally. No matter how many displays you plug in, each setup keeps its own memory.</p>
+        </div>
+
+        <div class="how-grid">
+          <article class="how-item">
+            <div class="how-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/></svg>
+            </div>
+            <h3>Arrange once.</h3>
+            <p>Put your open windows where you like them. Once your displays settle, WindowHarbor saves that arrangement for the current setup.</p>
+          </article>
+
+          <article class="how-item">
+            <div class="how-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M6 17h4"/><path d="M8 13v4"/><rect x="13" y="10" width="9" height="7" rx="1.5"/><path d="M12 19h11"/></svg>
+            </div>
+            <h3>Every setup remembered.</h3>
+            <p>Laptop on the couch, one display at home, two or more at the office. Each combination of screens keeps its own saved positions.</p>
+          </article>
+
+          <article class="how-item">
+            <div class="how-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </div>
+            <h3>Plug in. Keep working.</h3>
+            <p>Reconnect familiar monitors, give macOS a moment to wake them, and your open windows return to their usual spots.</p>
+          </article>
+
+          <article class="how-item">
+            <div class="how-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+            </div>
+            <h3>Always in your control.</h3>
+            <p>Save or restore from the menu bar, pause automatic mode whenever you want, or undo the last move of normal windows in one click.</p>
           </article>
         </div>
+
+        <p class="section-footnote">On first run, WindowHarbor simply learns your current layout without moving anything. It works with open windows and never launches closed apps.</p>
       </div>
     </section>
 
-    <section class="section" id="scope">
+    <section class="section" id="privacy">
       <div class="container">
-        <div class="section-header reveal"><h2><span>What works today,</span> <span>and what doesn't work well yet</span></h2><p>WindowHarbor is in Beta. Everyday window layouts work well today, while a few trickier macOS cases still have rough edges or are not built yet.</p></div>
-        <div class="scope-layout reveal">
-          <div class="capabilities"><h3>What works today</h3><ul><li><strong>Separate layouts for each screen setup.</strong> Remembers positions and sizes for ordinary and maximized windows for each set of displays and how they are arranged.</li><li><strong>Hands-free learning and restore.</strong> Saves your changes as you work, and pauses learning while monitors are switching so a temporary pile-up never overwrites your saved layout.</li><li><strong>Saved Setups in the menu bar.</strong> Check which monitor setups WindowHarbor remembers and which one is active right now.</li><li><strong>Manual controls and one-step Undo.</strong> Restore on demand, save your current positions, pause automatic mode, or undo the last restore of ordinary windows.</li><li><strong>Careful after an app restarts.</strong> While apps stay open, WindowHarbor tracks their windows directly. If an app was quit and reopened, it only moves windows it can match with confidence and leaves the rest alone. It does not launch closed apps or documents.</li><li><strong>Safe local storage with backups.</strong> If a saved layout file cannot be read, the app stops before overwriting anything and lets you recover from the previous backup copy.</li></ul></div>
-          <aside class="limits"><h3>Not working well yet</h3><p><strong>Fullscreen and macOS Spaces.</strong> Moving a fullscreen window can mean exiting fullscreen, moving the window to its monitor, and entering fullscreen again (including automatically when screens change). Keeping the exact same Space, Split View, or active focus is not guaranteed yet.</p><p><strong>Different cables, hubs, and ports.</strong> If a dock or adapter makes macOS report a monitor as a brand-new display, WindowHarbor may treat it as a new setup. Merging two setups as the same monitor is not built yet.</p><p class="limits-footnote">Undo restores the previous size and position of normal windows, not fullscreen state or Spaces. Real-world testing across different Macs, docks, and apps is still in progress.</p></aside>
+        <div class="section-head">
+          <p class="section-label">Privacy</p>
+          <h2>It knows where your windows sit, not what is inside them.</h2>
+          <p class="section-sub">WindowHarbor asks for macOS Accessibility access for one reason: reading coordinates and moving windows back.</p>
+        </div>
+
+        <div class="privacy-split">
+          <div class="privacy-story">
+            <h3>Three numbers per window. One local folder.</h3>
+            <p>To put a window back, WindowHarbor only stores which display it is on, its position, and its size. Everything stays in a folder on your Mac, alongside a backup copy of your previous layout.</p>
+            <p>Troubleshooting logs stay on your disk too. If you ever choose to send one for debugging, keep in mind it includes app and display IDs.</p>
+          </div>
+
+          <div class="privacy-lists">
+            <div class="plist-group">
+              <h4>What it does</h4>
+              <ul class="plist plist-yes">
+                <li>Reads window positions and sizes, and moves open windows back when screens change.</li>
+                <li>Keeps saved layouts and a local backup file on your Mac.</li>
+                <li>Leaves Accessibility access and launch at login completely in your hands.</li>
+              </ul>
+            </div>
+            <div class="plist-group">
+              <h4>What it never does</h4>
+              <ul class="plist plist-no">
+                <li>Reads window titles, web addresses, document text, or takes screenshots.</li>
+                <li>Asks for an account, syncs to a cloud, or collects analytics.</li>
+                <li>Phones home in the background. In Beta, update checks run only when you click the menu item.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="install">
+    <section class="section section-tinted" id="scope">
       <div class="container">
-        <div class="section-header reveal"><h2>How to try it</h2><p>WindowHarbor is currently in Beta. Public downloads and the open-source repository are on the way, and developers with source access can build the app locally today.</p></div>
-        <div class="try-layout reveal">
-          <div><h3>Almost ready for a public download.</h3><p>Right now the Beta builds are being tested on real multi-monitor desks while we finish everyday reliability checks before putting up a download button for everyone.</p><p>The public GitHub repository is being prepared and will be linked here as soon as it opens.</p><p class="release-note">Requires macOS 14 (Sonoma) or later. Apple Silicon builds come first; Intel Mac support is not confirmed yet.</p></div>
-          <div class="try-steps"><h3>First run in three steps</h3><ol><li><span>1</span><p><strong>Keep the current limits in mind.</strong> Ordinary open windows work best; fullscreen windows and macOS Spaces do not work reliably yet.</p></li><li><span>2</span><p><strong>Grant Accessibility permission.</strong> WindowHarbor will ask for Accessibility access so macOS lets it read window coordinates and move windows between screens.</p></li><li><span>3</span><p><strong>Arrange your screens once.</strong> On your first run, the app simply remembers where your windows are. Use Save, Restore, Pause, and Undo from the menu bar icon anytime.</p></li></ol></div>
+        <div class="section-head">
+          <p class="section-label">Honest Beta scope</p>
+          <h2>What works today, and what is still rough.</h2>
+          <p class="section-sub">Everyday windowed layouts work well today. A few trickier macOS corners still have rough edges.</p>
         </div>
-        <details class="developer-details reveal"><summary>For developers building from source</summary><div><p>Requires Swift 6.0 or later on macOS 14+. These commands run the test suite and build the app bundle without moving any of your windows:</p><div class="terminal-box"><div class="terminal-header"><span>From the repository folder</span><button class="copy-btn" type="button" data-copy="./scripts/test.sh&#10;./scripts/build-app.sh">Copy</button></div><pre><code>./scripts/test.sh
-./scripts/build-app.sh</code></pre></div><p>This creates <code>dist/WindowHarbor.app</code> with a local development signature. Open it when you are ready to try it on your own workspace.</p></div></details>
+
+        <div class="scope-grid">
+          <div class="scope-col">
+            <h3>Works well today</h3>
+            <ul class="check-list">
+              <li><strong>Separate memory per screen setup.</strong> Positions and sizes for normal and maximized windows across any display arrangement.</li>
+              <li><strong>Safe hands-free learning.</strong> Saves changes as you work and pauses while monitors switch, so a temporary pile-up never overwrites your layout.</li>
+              <li><strong>Menu bar controls and Undo.</strong> Inspect Saved Setups, save or restore on demand, pause automatic mode, or undo the last move of normal windows.</li>
+              <li><strong>Careful after app restarts.</strong> Tracks open windows directly; if an app was quit and reopened, only moves windows matched with confidence.</li>
+              <li><strong>Backup-safe local storage.</strong> If a layout file cannot be read, WindowHarbor stops instead of overwriting and lets you recover from the backup.</li>
+            </ul>
+          </div>
+
+          <aside class="scope-limits">
+            <h3>Not reliable yet</h3>
+            <div class="limit-block">
+              <h4>Fullscreen and macOS Spaces</h4>
+              <p>Moving a fullscreen window can exit fullscreen, move the window to its display, and enter fullscreen again (including automatically when screens change). Keeping the exact Space, Split View, or active focus is not guaranteed yet.</p>
+            </div>
+            <div class="limit-block">
+              <h4>Different cables, hubs, and ports</h4>
+              <p>If a dock or adapter makes macOS report a monitor as a new display, WindowHarbor may treat it as a separate setup. Merging setups is not built yet.</p>
+            </div>
+            <p class="limit-note">Undo covers normal window size and position, not fullscreen state or Spaces. Real-world testing across Macs, docks, and apps is ongoing.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-copy">
+            <p class="section-label">Ready to stop dragging windows?</p>
+            <h2>Try WindowHarbor Beta.</h2>
+            <p>Public downloads and the open-source GitHub repository are being prepared while we finish everyday reliability checks on real multi-monitor desks.</p>
+            <p class="try-req">Requires macOS 14 (Sonoma) or later. Apple Silicon builds come first; Intel Mac support is not confirmed yet.</p>
+          </div>
+          <ol class="steps-list">
+            <li><span class="step-num">1</span><div><strong>Keep Beta limits in mind.</strong> Normal open windows work best; fullscreen and Spaces are not reliable yet.</div></li>
+            <li><span class="step-num">2</span><div><strong>Grant Accessibility access.</strong> macOS requires it so WindowHarbor can read window coordinates and move windows across displays.</div></li>
+            <li><span class="step-num">3</span><div><strong>Arrange your screens once.</strong> On first run, it learns where your windows sit. Use Save, Restore, Pause, and Undo from the menu bar anytime.</div></li>
+          </ol>
+        </div>
+
+        <details class="dev-disclosure">
+          <summary>Build from source right now (Swift 6.0+ · macOS 14+)</summary>
+          <div class="dev-body">
+            <p>Runs tests and builds <code>dist/WindowHarbor.app</code> locally without touching your open windows:</p>
+            <div class="code-box">
+              <div class="code-head">
+                <span>Repository root</span>
+                <button type="button" class="copy-btn" data-copy="./scripts/test.sh&#10;./scripts/build-app.sh">Copy</button>
+              </div>
+              <pre><code>./scripts/test.sh
+./scripts/build-app.sh</code></pre>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#top"><img src="./icon.svg" width="34" height="34" alt=""><span>WindowHarbor</span></a><p>Window layout memory for your Mac.<br><span>Beta · MIT license</span></p><a href="#scope">Current limits <span aria-hidden="true">↑</span></a></div></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top">
+        <img src="./icon.svg" width="24" height="24" alt="">
+        <span>WindowHarbor</span>
+      </a>
+      <p>Window layout memory for your Mac · Beta · MIT license</p>
+      <a class="footer-link" href="#scope">Current limits</a>
+    </div>
+  </footer>
 
   <script>
   (() => {
-    const demo = document.getElementById('workspace-demo');
-    const scene = document.getElementById('workspace-scene');
-    const caption = document.getElementById('demo-caption');
-    const windows = [...demo.querySelectorAll('[data-window]')];
-    const targets = [...demo.querySelectorAll('[data-target]')];
-    const setupButtons = [...demo.querySelectorAll('button[data-setup]')];
-    const menuToggle = document.getElementById('demo-menu-toggle');
-    const menu = document.getElementById('demo-menu');
-    const unplug = document.getElementById('demo-unplug');
-    const reconnect = document.getElementById('demo-reconnect');
-    const restore = document.getElementById('demo-restore');
-    const layouts = {
-      desk: {write: [7, 13, 'left'], browser: [57, 13, 'right'], notes: [75, 29, 'right'], tools: [35, 49, 'laptop']},
-      single: {write: [28, 14, 'left'], browser: [43, 14, 'left'], notes: [58, 14, 'left'], tools: [35, 49, 'laptop']},
-      laptop: {write: [35, 49, 'laptop'], browser: [49, 49, 'laptop'], notes: [49, 65, 'laptop'], tools: [35, 65, 'laptop']}
+    const story = document.getElementById('cartoon-story');
+    const liveStatus = document.getElementById('story-live');
+    const capItems = [...story.querySelectorAll('[data-cap]')];
+    const tabs = [...story.querySelectorAll('[data-act-btn]')];
+    const furyEl = document.getElementById('c-fury');
+    const blissEl = document.getElementById('c-bliss');
+    const toggle = document.getElementById('story-toggle');
+    const playIcon = document.getElementById('play-icon');
+    const playLabel = document.getElementById('play-label');
+    const bar = document.getElementById('story-progress-bar');
+
+    const ACTS = {
+      1: { duration: 4800 },
+      2: { duration: 3400 },
+      3: { duration: 5200 }
     };
-    const crowded = {write: [34, 47, 'laptop'], browser: [38, 52, 'laptop'], notes: [42, 57, 'laptop'], tools: [46, 62, 'laptop']};
-    const labels = {desk: 'Two monitors and a laptop', single: 'One monitor and a laptop', laptop: 'Laptop only'};
-    let setup = 'desk', state = 'reconnected', selected = null, drag = null, suppressClick = false, moved = new Set();
-    let positions = {};
-    function say(text) {
-      caption.textContent = text;
-      caption.classList.remove('is-new');
-      requestAnimationFrame(() => caption.classList.add('is-new'));
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const params = new URLSearchParams(window.location.search);
+    const forcedAct = Number(params.get('act'));
+
+    let act = [1, 2, 3].includes(forcedAct) ? forcedAct : (reducedMotion ? 3 : 1);
+    let playing = !reducedMotion && ![1, 2, 3].includes(forcedAct);
+    let timer = null;
+    let faceTimer = null;
+
+    function updateToggleUI() {
+      toggle.setAttribute('aria-pressed', String(!playing));
+      toggle.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
+      playIcon.textContent = playing ? '❚❚' : '▶';
+      playLabel.textContent = playing ? 'Pause' : 'Play';
     }
-    function closeMenu() { menu.hidden = true; menuToggle.setAttribute('aria-expanded', 'false'); }
-    function select(win) {
-      selected = win;
-      windows.forEach(w => w.setAttribute('aria-pressed', String(w === win)));
-      demo.classList.toggle('has-selection', !!win);
-      targets.forEach(t => {
-        const available = t.dataset.target === 'laptop' || (state !== 'unplugged' && setup !== 'laptop' && (t.dataset.target === 'left' || setup === 'desk'));
-        t.disabled = !win || !available;
-      });
-    }
-    function place(win, x, y, screen) {
-      positions[win.dataset.window] = [x, y, screen];
-      win.style.setProperty('--x', x);
-      win.style.setProperty('--y', y);
-      win.dataset.screen = screen;
-    }
-    function render(nextState, message) {
-      state = nextState;
-      demo.dataset.setup = setup;
-      demo.dataset.state = state;
-      select(null); closeMenu(); moved.clear();
-      const map = state === 'remembered' || setup === 'laptop' ? layouts[setup] : crowded;
-      windows.forEach(w => place(w, ...map[w.dataset.window]));
-      setupButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setup === setup)));
-      unplug.disabled = setup === 'laptop' || state === 'unplugged';
-      reconnect.disabled = setup === 'laptop';
-      restore.disabled = state === 'unplugged';
-      reconnect.setAttribute('aria-pressed', String(state === 'reconnected'));
-      restore.setAttribute('aria-pressed', String(state === 'remembered'));
-      if (message) say(message);
-    }
-    function moveTo(win, target) {
-      const count = windows.filter(w => w !== win && positions[w.dataset.window][2] === target).length;
-      // External-screen slots stay above the laptop in front of the monitors.
-      const slots = target === 'laptop'
-        ? [[35, 49], [38, 52], [41, 55], [44, 58]]
-        : setup === 'single'
-          ? [[28, 14], [43, 14], [58, 14], [35.5, 18]]
-          : target === 'left'
-            ? [[7, 13], [24, 13], [7, 18], [24, 18]]
-            : [[57, 13], [75, 13], [57, 18], [75, 18]];
-      place(win, ...slots[count % slots.length], target);
-      moved.add(win.dataset.window);
-      select(null);
-      const name = win.querySelector('.window-title').textContent.trim();
-      say(name + ' moved by hand. ' + (moved.size === 4 ? 'Phew, all four windows are finally back. Next time, click "Show remembered layout" instead.' : 'Still ' + (4 - moved.size) + ' more to drag back, or click "Show remembered layout".'));
-    }
-    setupButtons.forEach(b => b.addEventListener('click', () => {
-      setup = b.dataset.setup;
-      render('remembered', labels[setup] + ': WindowHarbor keeps a separate layout for this combination of screens.');
-    }));
-    unplug.addEventListener('click', () => render('unplugged', 'Unplugged for a meeting or the couch. External screens are off, and all your windows have gathered on the MacBook.'));
-    reconnect.addEventListener('click', () => render('reconnected', 'You plugged your monitors back in, and all four windows are still piled up on the MacBook. Drag them to the big screens by hand, or click "Show remembered layout".'));
-    restore.addEventListener('click', () => render('remembered', 'Back where they belong: every window returns to its usual spot for this screen setup, without dragging them one by one.'));
-    menuToggle.addEventListener('click', () => { menu.hidden = !menu.hidden; menuToggle.setAttribute('aria-expanded', String(!menu.hidden)); });
-    demo.querySelector('[data-menu="restore"]').addEventListener('click', () => { if (state !== 'unplugged') restore.click(); else { closeMenu(); say('Plug the monitors back in first ("Reconnect"), then restore the layout.'); } });
-    demo.querySelector('[data-menu="setups"]').addEventListener('click', () => { closeMenu(); say('Three example setups: two monitors, one monitor, or the laptop alone. Switch between them right above the screens.'); setupButtons[0].focus(); });
-    document.addEventListener('click', e => { if (!menu.contains(e.target) && !menuToggle.contains(e.target)) closeMenu(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { select(null); closeMenu(); } });
-    windows.forEach(win => {
-      win.setAttribute('aria-pressed', 'false');
-      win.addEventListener('click', () => {
-        if (suppressClick) { suppressClick = false; return; }
-        select(selected === win ? null : win);
-        if (selected) say('Window selected. Click a screen marked "Move here", or press Escape to cancel.');
-      });
-      win.addEventListener('pointerdown', e => {
-        if (e.button !== 0) return;
-        suppressClick = false;
-        drag = {win, id: e.pointerId, x: e.clientX, y: e.clientY, original: [...positions[win.dataset.window]], moving: false};
-        win.setPointerCapture(e.pointerId);
-      });
-      win.addEventListener('pointermove', e => {
-        if (!drag || drag.win !== win || drag.id !== e.pointerId) return;
-        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-        if (!drag.moving && Math.hypot(dx, dy) < 6) return;
-        if (!drag.moving) { drag.moving = true; select(win); win.classList.add('is-dragging'); }
-        const bounds = scene.getBoundingClientRect();
-        const x = Math.max(0, Math.min(100 - 100 * win.offsetWidth / bounds.width, drag.original[0] + dx / bounds.width * 100));
-        const y = Math.max(0, Math.min(100 - 100 * win.offsetHeight / bounds.height, drag.original[1] + dy / bounds.height * 100));
-        win.style.setProperty('--x', x); win.style.setProperty('--y', y);
-      });
-      function finish(e) {
-        if (!drag || drag.win !== win || drag.id !== e.pointerId) return;
-        const current = drag; drag = null;
-        win.classList.remove('is-dragging');
-        if (!current.moving) return;
-        suppressClick = true;
-        const target = e.type === 'pointercancel' ? null : targets.find(t => {
-          const r = t.getBoundingClientRect();
-          return !t.disabled && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-        });
-        if (target) moveTo(win, target.dataset.target);
-        else { place(win, ...current.original); select(null); say('Drop the window inside one of the active screens, or click it and pick a destination.'); }
+
+    function showAct(nextAct, restartProgress = true) {
+      act = nextAct;
+      story.dataset.act = String(act);
+
+      clearTimeout(timer);
+      clearTimeout(faceTimer);
+      furyEl.hidden = true;
+      blissEl.hidden = true;
+
+      const revealFace = () => {
+        if (act === 1) furyEl.hidden = false;
+        if (act === 3) blissEl.hidden = false;
+      };
+
+      if (reducedMotion || !playing) {
+        revealFace();
+      } else if (act === 1 || act === 3) {
+        // Show screens and window movement first, then pop in the reaction face.
+        faceTimer = setTimeout(revealFace, 900);
       }
-      win.addEventListener('pointerup', finish); win.addEventListener('pointercancel', finish);
-    });
-    targets.forEach(t => t.addEventListener('click', () => { if (selected) moveTo(selected, t.dataset.target); }));
-    render('reconnected');
-    document.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied'; }
-      catch { btn.textContent = 'Select the commands below'; }
-      setTimeout(() => { btn.textContent = 'Copy'; }, 2200);
-    }));
-    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-    if ('IntersectionObserver' in window && motion.matches) {
-      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), {threshold: 0.06});
-      document.querySelectorAll('.reveal').forEach(el => { el.classList.add('will-reveal'); observer.observe(el); });
+
+      tabs.forEach(t => t.setAttribute('aria-selected', String(Number(t.dataset.actBtn) === act)));
+      capItems.forEach(item => {
+        const active = Number(item.dataset.cap) === act;
+        item.setAttribute('aria-hidden', String(!active));
+        if (active) liveStatus.textContent = item.textContent;
+      });
+
+      if (restartProgress) {
+        bar.style.transition = 'none';
+        bar.style.transform = 'scaleX(0)';
+        void bar.offsetWidth;
+      }
+
+      if (playing) {
+        const ms = ACTS[act].duration;
+        bar.style.transition = `transform ${ms}ms linear`;
+        bar.style.transform = 'scaleX(1)';
+        timer = setTimeout(() => showAct(act === 3 ? 1 : act + 1, true), ms);
+      } else {
+        bar.style.transition = 'transform 0.25s ease';
+        bar.style.transform = `scaleX(${act / 3})`;
+      }
     }
+
+    tabs.forEach(t => t.addEventListener('click', () => {
+      showAct(Number(t.dataset.actBtn), true);
+    }));
+
+    toggle.addEventListener('click', () => {
+      playing = !playing;
+      updateToggleUI();
+      showAct(act, true);
+    });
+
+    updateToggleUI();
+    showAct(act, true);
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied'; }
+        catch { btn.textContent = 'Select commands below'; }
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+    });
   })();
   </script>
 </body>
