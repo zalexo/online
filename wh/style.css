@@ -81,17 +81,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--line);
 }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
 .nav-links { display: flex; align-items: center; list-style: none; gap: 26px; font-size: 0.88rem; font-weight: 500; color: var(--ink-2); }
 .nav-links a:hover { color: var(--ink); }
 .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   padding: 7px 15px;
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-fg);
   font-weight: 650;
   font-size: 0.84rem;
+  line-height: 1.2;
   transition: background 0.16s ease;
 }
 .nav-cta:hover { color: var(--accent-fg) !important; background: var(--accent-hover); }
@@ -849,17 +855,39 @@ code { font-family: var(--font-mono); overflow-wrap: anywhere; }
 }
 
 @media (max-width: 640px) {
-  .container { width: calc(100% - 28px); }
+  .container { width: calc(100% - 24px); }
+  .site-header { min-block-size: 54px; }
+  .nav-inner { gap: 10px; }
+  .brand { font-size: 0.94rem; gap: 8px; }
+  .brand img { width: 24px; height: 24px; }
+  .nav-links { gap: 0; }
   .nav-links li:not(:last-child) { display: none; }
-  .hero { padding: 30px 0 48px; }
-  .hero-actions { flex-direction: column; width: 100%; max-width: 320px; }
-  .hero-actions .btn { width: 100%; padding-inline: 18px; }
-  .story-card { padding: 12px; border-radius: 18px; }
-  .story-topbar { flex-direction: column; align-items: stretch; gap: 8px; }
-  .act-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 12px; }
-  .act-tab { justify-content: center; padding: 7px 5px; font-size: 0.7rem; gap: 4px; border-radius: 9px; }
-  .act-dot { width: 16px; height: 16px; font-size: 0.64rem; flex: none; }
+  .nav-cta { padding: 6px 12px; font-size: 0.78rem; }
+  .hero { padding: 20px 0 44px; }
+  .hero-eyebrow { font-size: 0.72rem; padding: 4px 10px; margin-bottom: 10px; max-width: 100%; }
+  .hero h1 { font-size: clamp(1.85rem, 7.6vw, 2.35rem); }
+  .hero-lead { font-size: 0.96rem; margin-top: 10px; }
+  .hero-actions { flex-direction: column; gap: 8px; margin-top: 16px; width: 100%; max-width: 320px; }
+  .hero-actions .btn { width: 100%; min-block-size: 42px; padding: 9px 16px; font-size: 0.9rem; }
+  .hero-meta { margin-top: 10px; font-size: 0.75rem; }
+  .stage-wrap { margin-top: 18px; }
+  .story-card { padding: 10px 8px 12px; border-radius: 16px; }
+  .story-topbar { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 10px; }
+  .act-tabs { display: grid; grid-template-columns: 0.95fr 1.25fr 1fr; gap: 3px; padding: 3px; border-radius: 12px; }
+  .act-tab {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 4px;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    gap: 4px;
+    border-radius: 9px;
+    min-block-size: 44px;
+  }
+  .act-dot { width: 18px; height: 18px; font-size: 0.66rem; flex: none; }
   .play-toggle { align-self: flex-end; min-block-size: 30px; padding: 4px 10px; font-size: 0.74rem; }
+  .cartoon-stage { border-radius: 11px; }
   .c-toast { font-size: 2.15cqw; padding: 0.85cqw 1.8cqw; }
   .c-fury { left: 63%; top: 20%; }
   .c-bubble-ugh { font-size: 2.8cqw; padding: 0.9cqw 2.1cqw; }
@@ -868,8 +896,8 @@ code { font-family: var(--font-mono); overflow-wrap: anywhere; }
   .c-bubble-bliss { font-size: 2.6cqw; padding: 0.8cqw 1.8cqw; }
   .c-happy { width: 15cqw; height: 15cqw; }
   .cw-top { font-size: 1.45cqw; }
-  .stage-caption { text-align: left; font-size: 0.85rem; }
-  .relatable-quote { padding: 18px 20px; text-align: left; }
+  .stage-caption { text-align: left; font-size: 0.84rem; padding-inline: 4px; }
+  .relatable-quote { padding: 18px 18px; text-align: left; font-size: 0.98rem; }
 }
 
 .noscript-note { margin-top: 10px; font-size: 0.86rem; color: var(--ink-3); text-align: center; }
